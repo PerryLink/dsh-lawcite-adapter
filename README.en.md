@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-lawcite-adapter-hero-en-dark.webp">
-  <img src="docs/assets/dsh-lawcite-adapter-hero-en-light.webp" width="100%" alt="dsh-lawcite-adapter hero: the left column carries the plugin name, a two-line wordmark and the boundary lines (no statute database, no verdict, no edits); on the right is a citation inventory — a document header plus two citation rows, with lawName and articleNo empty in row 1 and an unreplaced placeholder in row 2 quotedText — pinned to the difference list it produces: LC-001 and LC-008 findings, and LC-004 skipped because its values list is unset; the footer reads differences only, no verdict, the original is never modified.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-lawcite-adapter/main/docs/assets/dsh-lawcite-adapter-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lawcite-adapter/main/docs/assets/dsh-lawcite-adapter-hero-en-light.webp" width="100%" alt="dsh-lawcite-adapter hero: the left column carries the plugin name, a two-line wordmark and the boundary lines (no statute database, no verdict, no edits); on the right is a citation inventory — a document header plus two citation rows, with lawName and articleNo empty in row 1 and an unreplaced placeholder in row 2 quotedText — pinned to the difference list it produces: LC-001 and LC-008 findings, and LC-004 skipped because its values list is unset; the footer reads differences only, no verdict, the original is never modified.">
 </picture>
 
 # dsh-lawcite-adapter
@@ -43,8 +43,8 @@ dsh plugin --profile <name> add dsh-lawcite-adapter
 `dsh-lawcite-adapter` reads one citation inventory — the document header plus one row per citation — and checks what such an inventory can be held to mechanically: that each citation states its law and article number, that the article number follows the Chinese form, that a direct quotation has been transcribed into the quotation column, that the power status comes from your own vocabulary, that the citation states where it is used and what it argues, that the document header names its title and type, that citation numbers are not repeated, and that no unreplaced placeholder survives in the quotation column. You hand it the source material (a table, register or document; Excel can be converted to JSON/YAML first, in chat if the platform supports it) and it returns a list of differences. It does not verify that a statute exists, that it is currently in force, that it has not been amended or repealed, or that it applies to the case. It does not decide compliance, does not assign liability, does not replace the reviewer — and it never modifies the original.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-lawcite-adapter-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-lawcite-adapter-flow-v5-light.svg" width="100%" alt="dsh-lawcite-adapter structure: the document header and the seven rule-bearing fields of one citation row are laid out as columns, and every rule sits under the field or fields it reads — LC-001 presenceAny on lawName and articleNo, LC-002 pattern on articleNo, LC-003 presence and LC-008 containsAny on quotedText, LC-004 enum on effectiveStatus, LC-005 presenceAny on usage and purpose, LC-006 headerPresence on the header, LC-007 unique on citationNo. In the real run of the bundled LC-001-unsafe.json sample, LC-001 reports one issue (row 1, lawName and articleNo both empty), LC-004 cannot run because values is unset and reports itself in skipped, and the other six rules ran clean and enter neither list. The report carries error 0 / warn 0 / info 1, issueCount 1 and skippedCount 1; a separate strip keeps the boundary visible: statute existence, being in force, amendment or repeal, applicability, compliance and liability are not checked. Differences only, no verdict, the original is never modified.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-lawcite-adapter/main/docs/assets/dsh-lawcite-adapter-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lawcite-adapter/main/docs/assets/dsh-lawcite-adapter-flow-v5-light.svg" width="100%" alt="dsh-lawcite-adapter structure: the document header and the seven rule-bearing fields of one citation row are laid out as columns, and every rule sits under the field or fields it reads — LC-001 presenceAny on lawName and articleNo, LC-002 pattern on articleNo, LC-003 presence and LC-008 containsAny on quotedText, LC-004 enum on effectiveStatus, LC-005 presenceAny on usage and purpose, LC-006 headerPresence on the header, LC-007 unique on citationNo. In the real run of the bundled LC-001-unsafe.json sample, LC-001 reports one issue (row 1, lawName and articleNo both empty), LC-004 cannot run because values is unset and reports itself in skipped, and the other six rules ran clean and enter neither list. The report carries error 0 / warn 0 / info 1, issueCount 1 and skippedCount 1; a separate strip keeps the boundary visible: statute existence, being in force, amendment or repeal, applicability, compliance and liability are not checked. Differences only, no verdict, the original is never modified.">
 </picture>
 
 ## Three-step setup
@@ -123,7 +123,7 @@ citation inventory (header · one row per citation) ──lawcite_adapter──�
 
 ### Examples
 
-![dsh-lawcite-adapter: real terminal run](docs/assets/dsh-lawcite-adapter-demo.gif)
+![dsh-lawcite-adapter: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-lawcite-adapter/main/docs/assets/dsh-lawcite-adapter-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 
