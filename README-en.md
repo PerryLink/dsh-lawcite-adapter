@@ -7,7 +7,7 @@
 
 # dsh-lawcite-adapter
 
-Current version `0.2.19`.
+Current version `0.2.20`.
 
 **Check every citation in a legal document for a law name, an article number, a transcribed quotation, a configured power status and the document's own elements — and get back a list of what is inconsistent, where, and what to fix.**
 
@@ -123,9 +123,9 @@ citation inventory (header · one row per citation) ──lawcite_adapter──�
 
 ### Examples
 
-![dsh-lawcite-adapter: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-lawcite-adapter/main/docs/assets/dsh-lawcite-adapter-demo.gif)
+![dsh-lawcite-adapter: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-lawcite-adapter/main/docs/assets/dsh-lawcite-adapter-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one.
 
