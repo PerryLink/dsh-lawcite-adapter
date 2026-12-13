@@ -6,7 +6,7 @@
 
 # dsh-lawcite-adapter
 
-Current version `0.2.22`.
+Current version `0.2.23`.
 
 **Check every citation in a legal document for a law name, an article number, a transcribed quotation, a configured power status and the document's own elements — and get back a list of what is inconsistent, where, and what to fix.**
 
@@ -332,7 +332,7 @@ The full clause-verification report — the chapter-by-chapter enumeration of GB
 - **A rule did not run.** Check the `skipped` array: it names the rule id and the reason.
 - **The reader refuses the material.** It found none of the known citation columns (law name, article number, quotation); fill them in as described under "Material format" and run again.
 - **The plugin installs but the tool never appears.** Check that `main` resolves to `lib/index.mjs` and that `pnpm run build` produced it; a wrong `main` makes the loader skip the entry silently.
-- **`dsh plugin add` refuses the package as incompatible.** The peer range covers `0.1.x` and `0.2.x`; if your runtime sits outside it, grant an explicit exemption: `dsh plugin --profile <name> allow-version dsh-lawcite-adapter@0.1.0 --dsh-version <runtime> --accept-risk`
+- **`dsh plugin add` refuses the package as incompatible.** The peer range covers `0.1.x` and `0.2.x`; if your runtime sits outside it, grant an explicit exemption: `dsh plugin --profile <name> allow-version dsh-lawcite-adapter@<version> --dsh-version <runtime> --accept-risk`
 - **`check` reports `manifest-peers` as failed.** The static checker compares against a hard-coded peer range that predates the 0.2 line. The runtime enforces peer compatibility at install time, so the declared range is the correct one; this is a known upstream issue in `dsh-plugin-dev`.
 - **Times look shifted.** All arithmetic is wall-clock over the input strings, with no timezone conversion.
 

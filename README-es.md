@@ -6,7 +6,7 @@
 
 # dsh-lawcite-adapter
 
-Versión actual `0.2.22`.
+Versión actual `0.2.23`.
 
 **Verifica cada cita de un documento jurídico —nombre de la ley, número de artículo, transcripción, estado de vigencia y elementos del documento— y devuelve una lista de qué es inconsistente, dónde y qué corregir.**
 
@@ -332,7 +332,7 @@ El informe completo de verificación de cláusulas —la enumeración capítulo 
 - **Una regla no se ejecutó.** Revisa el arreglo `skipped`: nombra el id de la regla y el motivo.
 - **El lector rechaza el material.** No encontró ninguna de las columnas de cita conocidas (nombre de la ley, número de artículo, cita literal); rellénalas como describe «Formato del material» y vuelve a ejecutar.
 - **El complemento se instala pero la herramienta nunca aparece.** Comprueba que `main` resuelve a `lib/index.mjs` y que `pnpm run build` lo generó; un `main` incorrecto hace que el cargador omita la entrada en silencio.
-- **`dsh plugin add` rechaza el paquete por incompatibilidad.** El rango de pares cubre `0.1.x` y `0.2.x`; si tu entorno queda fuera, concede una exención explícita: `dsh plugin --profile <name> allow-version dsh-lawcite-adapter@0.1.0 --dsh-version <runtime> --accept-risk`
+- **`dsh plugin add` rechaza el paquete por incompatibilidad.** El rango de pares cubre `0.1.x` y `0.2.x`; si tu entorno queda fuera, concede una exención explícita: `dsh plugin --profile <name> allow-version dsh-lawcite-adapter@<version> --dsh-version <runtime> --accept-risk`
 - **`check` informa `manifest-peers` como fallido.** El comprobador estático compara con un rango de pares fijo anterior a la línea 0.2. El entorno aplica la compatibilidad en la instalación, así que el rango declarado es el correcto; es un problema conocido de `dsh-plugin-dev`.
 - **Los tiempos parecen desplazados.** Toda la aritmética es de reloj de pared sobre las cadenas de entrada, sin conversión de zona horaria.
 

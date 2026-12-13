@@ -6,7 +6,7 @@
 
 # dsh-lawcite-adapter
 
-当前版本 `0.2.22`。
+当前版本 `0.2.23`。
 
 **逐处核对法条引用清单的名称、条号、引文、效力状态与文书要素——输出「哪一行、哪一栏、差什么」的清单。**
 
@@ -321,7 +321,7 @@ rows:
 - **某条规则没有执行。** 查看 `skipped` 数组，其中写明了规则 id 与原因。
 - **材料被读取器拒收。** 它没有找到任何已知的引用栏目（法律名称、条号、引用原文等）；按「材料格式」补齐栏目后再跑。
 - **插件装上了但工具不出现。** 确认 `main` 指向 `lib/index.mjs` 且 `pnpm run build` 已生成该文件；`main` 写错会让加载器静默跳过该条目。
-- **`dsh plugin add` 以不兼容为由拒绝。** peer 范围覆盖 `0.1.x` 与 `0.2.x`；若运行时在其之外，可显式豁免：`dsh plugin --profile <name> allow-version dsh-lawcite-adapter@0.1.0 --dsh-version <runtime> --accept-risk`
+- **`dsh plugin add` 以不兼容为由拒绝。** peer 范围覆盖 `0.1.x` 与 `0.2.x`；若运行时在其之外，可显式豁免：`dsh plugin --profile <name> allow-version dsh-lawcite-adapter@<version> --dsh-version <runtime> --accept-risk`
 - **`check` 报 `manifest-peers` 失败。** 静态检查器比对的是一份早于 0.2 世代的硬编码 peer 范围；安装期的 peer 校验以运行时为准，声明的范围才是正确的。这是 `dsh-plugin-dev` 的已知上游问题。
 - **时间看起来偏移。** 全部计算都是对输入字符串做墙上时钟运算，不做时区换算。
 
