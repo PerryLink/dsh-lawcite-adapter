@@ -7,7 +7,7 @@
 
 # dsh-lawcite-adapter
 
-Current version `0.2.20`.
+Current version `0.2.21`.
 
 **Check every citation in a legal document for a law name, an article number, a transcribed quotation, a configured power status and the document's own elements — and get back a list of what is inconsistent, where, and what to fix.**
 
@@ -304,6 +304,15 @@ Rule data lives in `rules/lawcite-adapter.yaml`, separate from the code. Every r
 ⚠️ Every excerpt in this pack states that the clause text was not obtained: the verification pass could not retrieve verbatim text, so all eight rules rest on the institution's own legal-document review rules, are rated `institutional-configuration`, and sit at `info`. **That is not a weakening of the requirement — it is a refusal to record weight against a document that does not carry it.**
 
 The full clause-verification report — the chapter-by-chapter enumeration of GB/T 9704—2012's scope, the sources checked and rejected, and the "basis does not match the object" finding — is in `rules/evidence/clause-verification-basis-mismatch.md`.
+
+## What it does not do
+
+- **It does not issue findings of fact.** It lists only the differences it can point to inside the material, together with the basis it cites; it does not decide compliance, assign liability, or replace the reviewer. It does not verify that a statute exists, is currently in force, has not been amended or repealed, or applies to the case; it issues no legal or compliance conclusion. The conclusion stays with legal professionals and reviewers.
+- **It does not go online, call a model, or upload the material.** All checking happens locally (pure ESM, no network requests, no telemetry); the material never leaves your machine.
+- **It does not modify the source material.** The tool only reads the text you hand it; the original is never written, moved, or overwritten.
+- **Its rules cover only the clauses declared in the rule pack.** This pack implements 8 rules, LC-001–LC-008; anything the rules do not cover is not judged, a clean result is not proof of absence, and every check that could not run is listed in `skipped` with its reason. It checks only the form and completeness of the citation inventory itself; it does not query a legal database, compare a quotation with the statute text, or perform legal research.
+- **It accepts JSON/YAML input only.** It does not parse Excel, Word, PDF, or scanned pages, and does no OCR; convert Excel to JSON/YAML first. Input it cannot parse is reported as such, never guessed at.
+- **It does not promise to replace professional judgement.** An empty `issues` list is not a pass; read `issues` together with `skipped`, then apply the judgement of legal professionals and reviewers.
 
 ## Compatibility
 

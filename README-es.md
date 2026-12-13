@@ -7,6 +7,8 @@
 
 # dsh-lawcite-adapter
 
+Versión actual `0.2.21`.
+
 **Verifica cada cita de un documento jurídico —nombre de la ley, número de artículo, transcripción, estado de vigencia y elementos del documento— y devuelve una lista de qué es inconsistente, dónde y qué corregir.**
 
 Un verificador de citas para DeepSeek Harness, pensado para abogados, asesoría jurídica y redactores de documentos: el paquete de reglas declara su fundamento en cada comprobación, solo enumera diferencias literales, no dictamina cumplimiento, no atribuye responsabilidad y nunca modifica el original.
@@ -302,6 +304,15 @@ Los datos de las reglas están en `rules/lawcite-adapter.yaml`, separados del c�
 ⚠️ Todos los extractos de este paquete declaran que el texto de la cláusula no se obtuvo: la pasada de verificación no pudo recuperarlo, así que las ocho reglas se apoyan en el criterio de revisión de la propia institución, se califican `institutional-configuration` y quedan en `info`. **No es debilitar la exigencia: es negarse a anotar peso sobre un documento que no lo soporta.**
 
 El informe completo de verificación de cláusulas —la enumeración capítulo a capítulo del alcance de GB/T 9704—2012, las fuentes comprobadas y descartadas, y la conclusión de que «el fundamento no coincide con el objeto»— está en `rules/evidence/clause-verification-basis-mismatch.md`.
+
+## Lo que no hace
+
+- **No emite juicios de hecho.** Solo enumera las divergencias que puede señalar dentro del material y la base que cita; no dicta cumplimiento, no atribuye responsabilidad ni sustituye al revisor. No verifica que una norma exista, esté vigente, no haya sido modificada o derogada, o se aplique al caso; no emite conclusiones jurídicas ni de cumplimiento. La conclusión queda en manos de profesionales del derecho y revisores.
+- **No se conecta a la red, no llama a ningún modelo ni sube el material.** Toda la comprobación ocurre en local (ESM puro, sin peticiones de red ni telemetría); el material no sale de su máquina.
+- **No modifica el material original.** La herramienta solo lee el texto que usted entrega; el original nunca se escribe, se mueve ni se sobrescribe.
+- **Sus reglas solo cubren las cláusulas declaradas en el paquete de reglas.** Este paquete implementa 8 reglas, LC-001–LC-008; lo que las reglas no cubren no se juzga, un resultado limpio no demuestra ausencia y cada comprobación que no pudo ejecutarse se lista en `skipped` con su motivo. Solo comprueba la forma y la completitud del propio inventario de citas; no consulta bases de datos jurídicas, no compara la cita con el texto de la norma ni realiza búsqueda jurídica.
+- **Solo acepta entradas JSON/YAML.** No analiza Excel, Word, PDF ni páginas escaneadas, y no hace OCR; convierta antes el Excel a JSON/YAML. Lo que no puede analizar lo informa como tal, nunca lo adivina.
+- **No promete sustituir el juicio profesional.** Una lista `issues` vacía no equivale a aprobado; lea `issues` junto con `skipped` y aplique el juicio de profesionales del derecho y revisores.
 
 ## Compatibilidad
 
