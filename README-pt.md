@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-lawcite-adapter/main/docs/assets/dsh-lawcite-adapter-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lawcite-adapter/main/docs/assets/dsh-lawcite-adapter-hero-en-light.webp" width="100%" alt="dsh-lawcite-adapter: à esquerda, o nome do plugin, o lema em duas linhas e o limite (sem base de dados normativa, sem veredito, sem alterar o original); à direita, um inventário de citações —cabeçalho do documento e duas linhas, com lawName e articleNo vazios na linha 1 e um marcador não substituído em quotedText na linha 2— ao lado da lista de diferenças: achados LC-001 e LC-008, e LC-004 em skipped porque values não está configurado; o rodapé indica apenas diferenças, sem veredito, o original nunca é modificado.">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-lawcite-adapter/main/docs/assets/dsh-lawcite-adapter-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-lawcite-adapter: a chamada lawcite_adapter expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de saída real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>lawcite_adapter</code> — o caminho absoluto da lista de citações de amostra como entrada e o relatório Markdown real da ferramenta como saída (LC-001: a linha 1 tem lawName e articleNo vazios, nível info; LC-004 aparece como não executada porque não há vocabulário de effectiveStatus configurado). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-lawcite-adapter
 
-Versão atual `0.2.21`.
+Versão atual `0.2.22`.
 
 **Confere cada citação de um documento jurídico —nome da lei, número do artigo, transcrição, status de vigência e elementos do documento— e devolve uma lista do que está inconsistente, onde e o que corrigir.**
 
@@ -355,6 +354,8 @@ pnpm run build       # tsdown -> lib/index.mjs + lib/index.d.mts
 pnpm run check:readmes   # coerência dos README em cinco idiomas
 node ../scripts/sync-shared.mjs dsh-lawcite-adapter   # atualiza src/shared a partir de ../_shared
 ```
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-lawcite-adapter-tool-card-2026-12-13.png`: a saída real da ferramenta sobre a amostra incluída em `samples/quickstart` foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
 O plugin é orientado por dados: `src/model.ts` declara a forma da tabela, o kit compartilhado fornece o leitor e o motor de verificação, e o pacote de regras declara cada verificação. O pacote de regras é dado, não código: editar `rules/*.yaml` troca o conjunto de regras sem tocar em TypeScript; o pacote é validado na carga, não presumido. As imagens do README são geradas por programa por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow): o hero é um conjunto de quatro webp (zh/en × claro/escuro) e o diagrama estrutural é SVG escrito à mão (claro + escuro, mapa de colunas campo × regra).
 

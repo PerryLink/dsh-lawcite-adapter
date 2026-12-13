@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-lawcite-adapter/main/docs/assets/dsh-lawcite-adapter-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-lawcite-adapter/main/docs/assets/dsh-lawcite-adapter-hero-en-light.webp" width="100%" alt="dsh-lawcite-adapter हीरो: बाईं ओर प्लगइन का नाम, दो पंक्तियों वाला शीर्षक और सीमा-पंक्तियाँ (कोई क़ानून-डेटाबेस नहीं, कोई निर्णय नहीं, मूल में बदलाव नहीं); दाईं ओर उद्धरण सूची — दस्तावेज़ हेडर और दो पंक्तियाँ, पंक्ति 1 में lawName और articleNo खाली, पंक्ति 2 के quotedText में बिना बदला प्लेसहोल्डर — और उससे बनी अंतर-सूची: LC-001 और LC-008 संकेत, LC-004 skipped क्योंकि values सेट नहीं है; पाद में केवल अंतर, कोई निर्णय नहीं, मूल कभी नहीं बदलता।">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-lawcite-adapter/main/docs/assets/dsh-lawcite-adapter-tool-card-2026-12-13.png" width="100%" alt="dsh-lawcite-adapter का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में lawcite_adapter कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल की वास्तविक आउटपुट रिपोर्ट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>lawcite_adapter</code> टूल-परिणाम का Web UI रेंडर — इनपुट में नमूना उद्धरण-सूची का निरपेक्ष पाथ और आउटपुट में टूल की वास्तविक Markdown जाँच रिपोर्ट (LC-001: पंक्ति 1 में lawName और articleNo खाली, स्तर info; LC-004 इसलिए "नहीं चला" में है कि effectiveStatus शब्दावली कॉन्फ़िगर नहीं है)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-lawcite-adapter
 
-वर्तमान संस्करण `0.2.21`।
+वर्तमान संस्करण `0.2.22`।
 
 **कानूनी दस्तावेज़ के हर उद्धरण की जाँच करें — कानून का नाम, धारा संख्या, शब्दशः उद्धरण, प्रभावी स्थिति और दस्तावेज़ के तत्व — और पाएँ कि क्या असंगत है, कहाँ, और कैसे ठीक करें।**
 
@@ -355,6 +354,8 @@ pnpm run build       # tsdown -> lib/index.mjs + lib/index.d.mts
 pnpm run check:readmes   # पाँच भाषाओं के README की एकरूपता
 node ../scripts/sync-shared.mjs dsh-lawcite-adapter   # ../_shared से src/shared ताज़ा करें
 ```
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-lawcite-adapter-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 प्लगइन डेटा-चालित है: `src/model.ts` तालिका का आकार घोषित करता है, साझा किट पाठक और जाँच-इंजन देता है, और नियम-पैक हर जाँच घोषित करता है। नियम-पैक डेटा है, कोड नहीं: `rules/*.yaml` बदलने से नियम-समूह बदल जाता है, TypeScript छूने की ज़रूरत नहीं; पैक लोड पर सत्यापित होता है, मान लिया नहीं जाता। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) से क्रमादेशित रूप से बनती हैं: hero चार webp फ़ाइलों का सेट है (zh/en × हल्का/गहरा), और संरचना-चित्र हाथ से लिखा SVG है (हल्का + गहरा, फ़ील्ड × नियम स्तंभ-मानचित्र)।
 

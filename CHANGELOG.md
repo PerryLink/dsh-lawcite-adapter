@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.22] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-lawcite-adapter-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `lawcite_adapter` output on `samples/quickstart/input/LC-001-unsafe.json` (1 info: LC-001 empty lawName / articleNo on row 1; LC-004 skipped, effectiveStatus vocabulary unconfigured). `capture.json` and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines synced to 0.2.22. Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.2.21] - 2026-12-13
 
 ### Changed

@@ -12,5 +12,36 @@
     "alt": "Animated dsh-lawcite-adapter terminal session",
     "caption": "Illustrative mockup: The same run, assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-lawcite-adapter-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-lawcite-adapter real tool-result card: the lawcite_adapter call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the lawcite_adapter tool result from a fixture session built with the plugin's real output on samples/quickstart/input/LC-001-unsafe.json (1 info: LC-001 empty lawName / articleNo on row 1; LC-004 skipped because the effectiveStatus vocabulary is unconfigured). Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T12:29:53.256Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-k/toolview-lawcite-20261213/session.v4.jsonl",
+    "session_id": "toolview-lawcite-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-k/scripts/capture-real-v3.mjs <token-url-file> toolview-lawcite-20261213 lawcite_adapter docs/assets/dsh-lawcite-adapter-tool-card-2026-12-13.png capture-facts.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"lawcite_adapter\"]",
+      "card_state_ok": "[data-tool=\"lawcite_adapter\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"lawcite_adapter\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares exactly 1 tool call; the capture targets its single [data-tool=\"lawcite_adapter\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"lawcite_adapter\" and the absolute sample path",
+      "output section is the tool's real render() text, starting with \"# dsh-lawcite-adapter 检查结果\"",
+      "output contains \"统计：错误 0 · 提示 0 · 参考 1\", \"## 差异明细\" and \"### info（1 条）\"",
+      "output contains \"`LC-001` [第1行 · 字段 lawName] 第 1 行 lawName、articleNo 都为空\" and the 未执行的检查 section naming LC-004",
+      "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+    ],
+    "image_sha256": "abb77a884e78fe6bdc9bf0e4fcf15fa1568d5705839d1f2c75f6636f5a93d958",
+    "image_bytes": 102092
   }
 ]
