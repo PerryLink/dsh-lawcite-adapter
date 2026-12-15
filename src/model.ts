@@ -23,7 +23,7 @@ const COLUMNS = {
   itemNo: ['项号', '第几项', '项', 'itemNo'],
   quotedText: ['引用原文', '引文', '法条原文', 'quotedText'],
   usage: ['引用位置', '所在章节', '用途', 'usage'],
-  purpose: ['论证作用', '引用目的', '说明', 'purpose'],
+  purpose: ['论证作用', '引用目的', 'purpose'],
   effectiveStatus: ['效力状态', '是否现行', '效力', 'effectiveStatus'],
   versionNote: ['版本说明', '修订情况', '版本', 'versionNote'],
   citationStyle: ['引用格式', '著录格式', '格式', 'citationStyle'],

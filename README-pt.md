@@ -117,7 +117,7 @@ inventário de citações (cabeçalho · uma linha por citação) ──lawcite_
 | `LC-002` | o número do artigo segue a forma chinesa | info | local |
 | `LC-003` | a citação literal está transcrita | info | local |
 | `LC-004` | o status de vigência vem do seu vocabulário (desligada por padrão) | info | local |
-| `LC-005` | a citação indica onde é usada e o que sustenta | info | local |
+| `LC-005` | a citação indica ao menos onde é usada ou o que sustenta | info | local |
 | `LC-006` | o documento declara título e tipo | info | local |
 | `LC-007` | os números de citação são únicos | info | local |
 | `LC-008` | a coluna de citação literal não guarda marcadores não substituídos | info | local |
@@ -162,8 +162,10 @@ Saída:
 | O número do artigo é escrito com espaço dentro, ou com um número de parágrafo anexado. Vai passar? | A `LC-002` compara `articleNo` com o padrão ancorado documentado em «Formato do material», então tanto a forma com espaço quanto a forma mista são reportadas. Confere só a forma do número, nada sobre a existência do artigo; parágrafo e inciso vão em coluna própria, então a coluna do artigo guarda apenas a parte do artigo. O `pattern` é ajustável ao seu padrão interno. |
 | A coluna de citação literal de uma linha está vazia e outra ainda guarda um marcador de modelo. As duas são pegas? | Sim, por duas regras. A `LC-003` exige `quotedText` transcrito em cada linha; a `LC-008` reporta a linha cujo `quotedText` ainda contém termo de modelo (a lista de fábrica cobre colchetes e chaves de modelo, um marcador de xis e os avisos usuais de «preencher»; a lista exata está documentada no pacote de regras). Nenhuma compara o texto com a lei: a `LC-003` confere se a citação existe, a `LC-008` só que não sobrou marcador. O marcador de abreviação está deliberadamente ausente, então um corte normal de citação longa passa. |
 | O relatório mostra a `LC-004` como `skipped` em vez de aprovada. Por quê? | Porque a lista `values` da `LC-004` vem vazia, ou seja, o vocabulário de status de vigência não está configurado, então a regra se declara em `skipped` em vez de passar em silêncio. Preencha `values` com o seu vocabulário (por exemplo os termos locais de vigente, alterada, revogada) e a `LC-004` passa a conferir se `effectiveStatus` está nessa lista. Confere a pertinência à sua lista, não se o status registrado corresponde aos fatos. |
-| As linhas nomeiam a lei e a citam, mas não dizem onde a citação é usada nem o que sustenta, e o cabeçalho não traz o tipo de documento. Isso é reportado? | Sim. A `LC-005` exige `usage` e `purpose` em cada linha de citação e reporta a linha que deixa os dois em branco; não julga se a citação realmente sustenta aquele argumento. A `LC-006` exige que o cabeçalho declare `documentTitle` e `documentType`, e não julga se o tipo foi escolhido corretamente. |
+| As linhas nomeiam a lei e a citam, mas não dizem onde a citação é usada nem o que sustenta, e o cabeçalho não traz o tipo de documento. Isso é reportado? | Sim. A `LC-005` exige ao menos `usage` ou `purpose` em cada linha de citação e reporta a linha que deixa ambos em branco; não julga se a citação realmente sustenta aquele argumento. A `LC-006` exige que o cabeçalho declare `documentTitle` e `documentType`, e não julga se o tipo foi escolhido corretamente. |
 | O mesmo artigo é citado em duas seções e as duas linhas levam o número de citação 3. É um achado? | Sim. A `LC-007` reporta o `citationNo` que se repete dentro do inventário, porque número repetido impede as notas de rodapé de localizar cada citação. Citar a mesma disposição em várias seções é normal: dê a cada citação o seu número. A regra não julga se citar duas vezes a mesma disposição é adequado. |
+
+- **Os relatórios trazem avisos de leitura** — a saída da ferramenta inclui também um campo `warnings` (na vista e em `reportJson`) com avisos não fatais ao ler o material (colunas desconhecidas, datas/horas ilegíveis, campos em falta, etc.); é um vetor vazio quando não há avisos.
 
 ## Configuração
 
@@ -317,7 +319,7 @@ O relatório completo de verificação de cláusulas —a enumeração capítulo
 
 | Superfície | Status |
 |---|---|
-| Harness | Faixa de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificado que aceita tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` é declarado como `>=0.2.1-0 <0.3.0` e aplicado pelo host desde 0.2.1 |
+| Harness | Faixa de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificado que aceita tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` é declarado como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` e aplicado pelo host desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sem código nativo, sem rede, sem chamada a modelo) |
 | Modo de ferramenta | Funciona em `native` e `ptc`; para lote sobre um diretório use `ptc` |

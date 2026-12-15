@@ -113,7 +113,7 @@ citation inventory (header · one row per citation) ──lawcite_adapter──�
 | `LC-002` | the article number follows the Chinese form | info | local |
 | `LC-003` | a direct quotation is transcribed | info | local |
 | `LC-004` | the power status comes from your vocabulary (off by default) | info | local |
-| `LC-005` | the citation states its location and purpose | info | local |
+| `LC-005` | the citation states at least its location or its purpose | info | local |
 | `LC-006` | the document names its title and type | info | local |
 | `LC-007` | citation numbers are unique | info | local |
 | `LC-008` | the quotation column holds no unreplaced placeholder | info | local |
@@ -162,8 +162,10 @@ This is the plugin's **real output** for its own `LC-001` fixture, not an illust
 | The article number is written with a space inside it, or with a paragraph number appended. Will it pass? | `LC-002` validates `articleNo` against the anchored pattern documented under "Material format", so a spaced form and a mixed form are both reported. It checks the form of the number only, nothing about whether the article exists; a paragraph or item number belongs in its own column, so the article column keeps only the article part. The `pattern` is adjustable to your house style. |
 | One row's quotation column is empty and another still holds a template placeholder. Are both caught? | Yes, by two rules. `LC-003` requires `quotedText` to be transcribed on every row; `LC-008` reports the row whose `quotedText` still contains a template term (the shipped list covers template brackets and braces, an X-run placeholder, and the ordinary fill-me-in markers; the exact list is documented in the rule pack). Neither compares the text with the statute: `LC-003` checks that a quotation is present, `LC-008` only that no placeholder survives. The abridgement marker is deliberately absent from the terms, so a normal long-quotation ellipsis passes. |
 | The report shows `LC-004` as `skipped` instead of passing. Why? | Because `LC-004`'s `values` list ships empty, meaning the power-status vocabulary is not configured, so the rule reports itself in `skipped` rather than passing silently. Fill `values` with your own vocabulary (for example the local terms for in force, amended, repealed) and `LC-004` then checks that `effectiveStatus` is on that list. It checks membership in your list, not whether the recorded status matches the facts. |
-| The rows name the law and quote it, but say nothing about where the citation is used or what it argues, and the header gives no document type. Is that reported? | Yes. `LC-005` requires `usage` and `purpose` on every citation row and reports a row that leaves both blank; it does not judge whether the citation really supports that argument. `LC-006` requires the header to declare `documentTitle` and `documentType`, and does not judge whether the type was chosen correctly. |
+| The rows name the law and quote it, but say nothing about where the citation is used or what it argues, and the header gives no document type. Is that reported? | Yes. `LC-005` requires at least `usage` or `purpose` on every citation row and reports a row that leaves both blank; it does not judge whether the citation really supports that argument. `LC-006` requires the header to declare `documentTitle` and `documentType`, and does not judge whether the type was chosen correctly. |
 | The same article is cited in two sections and both rows carry citation number 3. Is that a finding? | Yes. `LC-007` reports a `citationNo` that repeats inside the inventory, because a repeated number stops the footnotes from locating each citation. Citing the same provision in several sections is normal: give each citation its own number. The rule does not judge whether citing the same provision twice is appropriate. |
+
+- **Reports include parser warnings** — the tool output also carries a `warnings` field (in both the ReportView and `reportJson`) collecting non-fatal notes from reading the material (unknown columns, unparseable timestamps, missing fields, and so on); it is an empty array when there are none.
 
 ## Configuration
 
@@ -317,7 +319,7 @@ The full clause-verification report — the chapter-by-chapter enumeration of GB
 
 | Surface | Status |
 |---|---|
-| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.3.0` and is enforced by the host since 0.2.1 |
+| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` and is enforced by the host since 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | All (plain ESM; no native code, no network, no model call) |
 | Tool mode | Works in `native` and `ptc`; for a batch over a directory use `ptc` |

@@ -147,7 +147,7 @@ rules:
       ⚠️ 本条只核对所填值是否在册，**不核验所填状态是否与事实相符**。
 
   - id: LC-005
-    title: 每处引用都应写明引用位置与论证作用
+    title: 每处引用应至少写明引用位置或论证作用
     severity: info
     basis:
       document: 本机构法律文书审查口径（本机构配置）—— 原挂《党政机关公文格式》GB/T 9704—2012，已核实为版式标准
@@ -160,7 +160,7 @@ rules:
         check:
           kind: presenceAny
           fields: ["usage","purpose"]
-          fix: 补填引用位置与论证作用；本条只核对是否写明
+          fix: 补填引用位置或论证作用（至少一项）；本条只核对是否写明
     note: >-
       ⚠️ **`kind` 已于 2026-10-07 由 `derived-from-principle` 更正为 `institutional-configuration`**，
       **`severity` 由 `warn` 降为 `info`**。判据见 rules/evidence/clause-verification-basis-mismatch.md：
@@ -170,6 +170,7 @@ rules:
       **而"引了不相干的法条"是法律文书最常见的论证缺陷**。本次未取得明文条号，故封顶 warn。
       ⚠️ 本条只核对"是否写明了位置与作用"，**不判断该引用是否真的支持该论点**——
       那是法律论证的实质判断，本插件不做。
+      `usage`、`purpose` 两项**至少填写一项**即满足（presenceAny）；两项都空才报出。
       ⚠️ **依据匹配性说明（2026-10-07 补记，见 rules/evidence/clause-verification-basis-mismatch.md）**：
       本条所挂的 **GB/T 9704—2012《党政机关公文格式》是一部版式与排版标准** ——
       其第 1—11 章的全部内容是**纸张、版面、印制装订、格式要素的编排位置与字体字号、特定格式与式样**；
