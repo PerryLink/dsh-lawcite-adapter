@@ -6,18 +6,18 @@
 
 # dsh-lawcite-adapter
 
-वर्तमान संस्करण `0.2.24`।
+वर्तमान संस्करण `0.2.25`।
 
 **कानूनी दस्तावेज़ के हर उद्धरण की जाँच करें — कानून का नाम, धारा संख्या, शब्दशः उद्धरण, प्रभावी स्थिति और दस्तावेज़ के तत्व — और पाएँ कि क्या असंगत है, कहाँ, और कैसे ठीक करें।**
 
 DeepSeek Harness के लिए उद्धरण-जाँच प्लगइन, वकीलों, कानूनी सलाहकारों और दस्तावेज़ प्रारूपकारों के लिए बना: नियम-पैक हर जाँच का आधार लिखता है, केवल शाब्दिक अंतर बताता है, न अनुपालन तय करता है, न उत्तरदायित्व, और मूल दस्तावेज़ को कभी नहीं छूता।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-lawcite-adapter?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-lawcite-adapter)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-lawcite-adapter/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-lawcite-adapter/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#संगतता)
