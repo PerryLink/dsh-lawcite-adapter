@@ -6,7 +6,7 @@
 
 # dsh-lawcite-adapter
 
-Versão atual `0.2.25`.
+Versão atual `0.2.26`.
 
 **Confere cada citação de um documento jurídico —nome da lei, número do artigo, transcrição, status de vigência e elementos do documento— e devolve uma lista do que está inconsistente, onde e o que corrigir.**
 
