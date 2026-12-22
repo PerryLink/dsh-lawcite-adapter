@@ -1,6 +1,6 @@
 {
   "name": "dsh-lawcite-adapter",
-  "version": "0.2.27",
+  "version": "0.2.28",
   "description": "DeepSeek Harness 纯本地只读法条引用清单核查插件，核对法律名称、中文条号格式、引用原文抄录、效力状态口径、引用位置、文书表头与编号唯一性并输出差异清单",
   "type": "module",
   "main": "lib/index.mjs",
