@@ -1,7 +1,7 @@
 {
   "name": "dsh-lawcite-adapter",
   "version": "0.2.27",
-  "description": "法条引用与文书要素核对（按名称、条号、原文与效力状态核对引用可核验性，仅提示差异，不作出定性结论）",
+  "description": "DeepSeek Harness 纯本地只读法条引用清单核查插件，核对法律名称、中文条号格式、引用原文抄录、效力状态口径、引用位置、文书表头与编号唯一性并输出差异清单",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -29,7 +29,8 @@
     "docs/assets/quickstart.png",
     "docs/assets/dsh-lawcite-adapter-tool-card-2026-12-13.png",
     "samples",
-    "TROUBLESHOOTING.md"
+    "TROUBLESHOOTING.md",
+    "docs/*.md"
   ],
   "scripts": {
     "check": "pnpm run typecheck && pnpm test && pnpm run check:citations && pnpm run check:readmes && pnpm run verify:self-contained && pnpm run check:lockfile",
@@ -70,7 +71,9 @@
     "dsh",
     "dsh-plugin",
     "cordis",
-    "lawcite"
+    "lawcite",
+    "legal-citation",
+    "document-check"
   ],
   "author": {
     "name": "PerryLink"
