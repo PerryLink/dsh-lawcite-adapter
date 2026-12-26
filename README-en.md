@@ -26,6 +26,13 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Offline re
 dsh plugin --profile <name> add dsh-lawcite-adapter
 ```
 
+### Try this first after install
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(Bundled sample: `samples/quickstart/input/LC-001-unsafe.json`)*
+
+
 2. Enable it in your profile patch (works out of the box with `rules/lawcite-adapter.yaml`):
 
 ```yaml
@@ -37,11 +44,16 @@ dsh plugin --profile <name> add dsh-lawcite-adapter
 3. Verify registration and run the bundled sample (run `pnpm run build` first to emit `lib/`):
 
 ```sh
+# macOS / Linux
 dsh --profile <name> --dump-config | grep 'dsh-lawcite-adapter'
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String 'dsh-lawcite-adapter'
 node samples/quickstart/run.mjs --check
 ```
 
 Sample inputs live in `samples/quickstart/input/` and expected output in `samples/quickstart/expected/result.json`. Uninstall via `dsh plugin --profile <name> remove dsh-lawcite-adapter`.
+
+**First-run chat prompt:** *"Verify the statute names, Chinese article formatting, and verbatim quotes in my legal brief with `dsh-lawcite-adapter`."*
 
 ## Core Capabilities
 
