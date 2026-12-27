@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 轴1 执行隔离：Plugin Local-Only（插件零外联） · 轴2 端到端数据边界：`Egress: Unknown (Host-Managed)`（非 `E2E-Airgapped` 自证，取决于宿主机模型端点）
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 轴1 执行隔离：Plugin Local-Only（插件零外联） · 轴2 端到端数据边界：`Egress: Unknown (Host-Managed)`（非 `E2E-Airgapped` 自证，取决于宿主机模型端点）
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -55,6 +55,11 @@ node samples/quickstart/run.mjs --check
 
 **首跑对话示例**：*「用 `dsh-lawcite-adapter` 核验我这份法律文书引用的法条名称、条号格式与直接引文完整性。」*
 
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+
 ## 核心能力
 
 - **八条规则覆盖引用可核验要素**：核对法律名称与条号（`LC-001`）、中文条号形式（`LC-002`）、直接引用抄录原文（`LC-003`）、本机构效力状态口径（`LC-004`）、引用位置或论证作用（`LC-005`）、文书标题与类型（`LC-006`）、引用编号唯一性（`LC-007`）与引用原文占位符排查（`LC-008`）。
@@ -94,7 +99,7 @@ node samples/quickstart/run.mjs --check
 
 ## 兼容性
 
-- **宿主与运行时**：DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0`、Node.js `>=24.9.0 <25`、包管理器 `pnpm@11.7.0`。
+- **宿主与运行时**：DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0`、Node.js `>=24.9.0 <25`、包管理器 `pnpm@11.7.0`。
 - **变更记录**：版本演进与历史调整见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 扩展与进阶
