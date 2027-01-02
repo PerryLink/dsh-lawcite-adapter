@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Legal citation check",
-    "description": "Check every citation in a legal document for a law name, an article number, a transcribed quotation, a configured power status and the document's own elements — and get back a list of what is inconsistent, where, and what to fix."
+    "description": "Check every citation in a legal document for a law name, an article number, a transcribed quotation, a configured power status and the document's own elements — and get back a list of what is inconsistent, where, and what to fix.",
+    "detail": "docs/MARKET-en.md"
   }
 }
